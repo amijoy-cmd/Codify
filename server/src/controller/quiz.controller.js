@@ -31,7 +31,8 @@ export const getQuizzesByTech = async (req, res) => {
 export const getQuizById = async (req, res) => {
   try {
     const quiz = await Quiz.findById(req.params.id)
-      .populate("createdBy", "name email");
+      .populate("createdBy", "name email")
+      .select("-questions.answer");
 
     if (!quiz) {
       return res.status(404).json({ message: "Quiz not found" });

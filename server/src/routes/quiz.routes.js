@@ -12,6 +12,9 @@ import { protect, creatorOnly } from "../middleware/auth.middleware.js";
  
 const router = express.Router();
 
+// Static routes must be registered before "/:id".
+router.get("/creator/me", protect, creatorOnly, getCreatorQuizzes);
+
 router.get("/", getQuizzesByTech);
 router.get("/:id", getQuizById);
 
@@ -21,8 +24,6 @@ router.post("/", protect, creatorOnly, createQuiz);
 // quiz submit (any logged-in user)
 router.post("/submit", protect, submitQuiz);
 
-// creator dashboard
-router.get("/creator/me", protect, creatorOnly, getCreatorQuizzes);
 router.delete("/:id", protect, creatorOnly, deleteQuiz);
 
 export default router;

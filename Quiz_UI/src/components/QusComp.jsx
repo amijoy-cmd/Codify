@@ -1,66 +1,88 @@
-import { useEffect, useState, useContext } from "react";
+import { useContext, useEffect, useMemo } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { AnswersContext } from "../context/AnswersContext";
 
 const QusComp = ({ qus }) => {
   const {
-    setRightAnswers,
+    checkedAnswer,
     setCheckedAnswer,
     setCurrentSubjectQusAns,
   } = useContext(AnswersContext);
 
-  const [newAns, setNewAns] = useState(null);
+  const selectedByQuestion = useMemo(() => {
+    return checkedAnswer.reduce((map, item) => {
+      map[item.id] = item.ans;
+      return map;
+    }, {});
+  }, [checkedAnswer]);
 
   useEffect(() => {
     setCurrentSubjectQusAns(qus);
+  }, [qus, setCurrentSubjectQusAns]);
 
-    const answers = qus.map((ans) => ({
-      id: ans.id,
-      ans: ans.answer,
-    }));
-    setRightAnswers(answers);
-  }, [qus]);
-
-  useEffect(() => {
-    if (!newAns) return;
-    setCheckedAnswer((pre) =>
-      pre.some((a) => a.id === newAns.id)
-        ? pre.map((a) => (a.id === newAns.id ? newAns : a))
-        : [...pre, newAns]
+  const selectAnswer = (questionId, answer) => {
+    setCheckedAnswer((previous) =>
+      previous.some((item) => item.id === questionId)
+        ? previous.map((item) =>
+            item.id === questionId ? { id: questionId, ans: answer } : item
+          )
+        : [...previous, { id: questionId, ans: answer }]
     );
-  }, [newAns]);
+  };
 
   return (
-    <div className="space-y-14">
-      {qus.map((q, i) => (
-        <div
-          key={q.id}
-          className="bg-gray-900 border border-gray-700 rounded-3xl p-10 shadow-lg hover:shadow-2xl transition"
+    <div className="space-y-5">
+      {qus.map((question, questionIndex) => (
+        <article
+          key={question.id}
+          id={`question-${question.id}`}
+          className="rounded-2xl border border-white/10 bg-white/[0.045] p-5 sm:p-6"
         >
-          <h2 className="text-white text-3xl font-semibold mb-8">
-            <span className="text-blue-400">Q{i + 1}.</span> {q.question}
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {q.options.map((op, index) => (
-              <label
-                key={index}
-                className="flex items-center gap-4 p-4 rounded-xl border border-gray-700 
-                cursor-pointer hover:bg-gray-800 transition"
-              >
-                <input
-                  type="radio"
-                  name={`question-${q.id}`}
-                  value={op}
-                  onChange={(e) =>
-                    setNewAns({ id: q.id, ans: e.target.value })
-                  }
-                  className="w-5 h-5 accent-blue-600"
-                />
-                <span className="text-xl text-gray-200">{op}</span>
-              </label>
-            ))}
+          <div className="mb-5 flex items-start gap-4">
+            <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-400 font-black text-slate-950">
+              {questionIndex + 1}
+            </div>
+            <h2 className="pt-1 text-xl font-bold leading-8 text-white sm:text-2xl">
+              {question.question}
+            </h2>
           </div>
-        </div>
+
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            {question.options.map((option) => {
+              const isSelected = selectedByQuestion[question.id] === option;
+
+              return (
+                <label
+                  key={option}
+                  className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
+                    isSelected
+                      ? "border-emerald-400 bg-emerald-400/15 text-white"
+                      : "border-white/10 bg-black/20 text-slate-300 hover:border-white/30 hover:bg-white/[0.06]"
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name={`question-${question.id}`}
+                    value={option}
+                    checked={isSelected}
+                    onChange={(event) =>
+                      selectAnswer(question.id, event.target.value)
+                    }
+                    className="sr-only"
+                  />
+                  <span
+                    className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border ${
+                      isSelected ? "border-emerald-300 bg-emerald-300 text-slate-950" : "border-white/20"
+                    }`}
+                  >
+                    {isSelected && <CheckCircle2 size={17} />}
+                  </span>
+                  <span className="text-base font-semibold leading-6">{option}</span>
+                </label>
+              );
+            })}
+          </div>
+        </article>
       ))}
     </div>
   );

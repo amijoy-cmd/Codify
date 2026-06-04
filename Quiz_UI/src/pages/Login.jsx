@@ -24,12 +24,14 @@ const Login = () => {
 
     try {
       const res = await API.post("/auth/login", form);
-
+ 
       // ✅ SAVE TOKEN
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      navigate("/technology"); // quiz page
+      navigate(
+        res.data.user.role === "creator" ? "/creator/dashboard" : "/technology"
+      );
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
     } finally {

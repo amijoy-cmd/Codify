@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_BASE_URL,
+    baseURL: import.meta.env.VITE_BASE_URL || 'http://localhost:5001/api',
 });
 
 export const getToalNoUserQuizCreators = () => api.get('/owner/total');

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { Code, Brain, Rocket, CheckCircle } from "lucide-react";
+import { Code, Brain, Rocket } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 
 const Home = () => {
   const navigate = useNavigate();
@@ -27,6 +28,7 @@ const Home = () => {
   };
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-black via-gray-900 to-black text-white">
+      <Navbar />
       {/* HERO */}
       <section className="min-h-screen flex flex-col items-center justify-center text-center px-12 gap-10">
         <h1 className="text-8xl md:text-9xl font-extrabold tracking-tight">

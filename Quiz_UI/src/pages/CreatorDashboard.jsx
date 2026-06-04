@@ -9,9 +9,14 @@ const CreatorDashboard = () => {
   const navigate = useNavigate();
 
   const fetchQuizzes = async () => {
-    const res = await API.get("/quizzes/creator/me");
-    setQuizzes(res.data.data);
-    setLoading(false);
+    try {
+      const res = await API.get("/quizzes/creator/me");
+      setQuizzes(res.data.data || []);
+    } catch {
+      setQuizzes([]);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const deleteQuiz = async (id) => {

@@ -9,12 +9,16 @@ const Profile = () => {
 
   useEffect(() => {
     const fetchResults = async () => {
-      const res = await API.get("/results/me");
-      setResults(res.data.data);
+      try {
+        const res = await API.get("/results/me");
+        setResults(res.data.data || []);
+      } catch {
+        setResults([]);
+      }
     };
     fetchResults();
   }, []);
-
+  
   const totalSolved = results.length;
   const avgScore =
     totalSolved === 0

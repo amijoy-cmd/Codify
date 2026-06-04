@@ -28,21 +28,26 @@ const Register = () => {
 
     try {
       const res = await API.post("/auth/register", form);
-      console.log(res)
+      console.log(res);
+      // localStorage.setItem("token", res.data.token);
+      // localStorage.setItem("user", JSON.stringify(res.data.user));
+
+      // setSuccess("Registration successful! Please login.");
+      // setTimeout(() => navigate("/technology"), 1500);
+      // ✅ SAVE TOKEN
       localStorage.setItem("token", res.data.token);
       localStorage.setItem("user", JSON.stringify(res.data.user));
 
-      setSuccess("Registration successful! Please login.");
-      setTimeout(() => navigate("/technology"), 1500);
+      navigate(
+        res.data.user.role === "creator" ? "/creator/dashboard" : "/technology"
+      );
+      
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed");
     } finally {
       setLoading(false);
     }
-   
   };
-
- 
 
   return (
     <div className="min-h-screen bg-black flex items-center justify-center">

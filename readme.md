@@ -168,13 +168,13 @@ POST /api/auth/login
 
 Quiz:
 POST   /api/quizzes            (creator only)
-GET    /api/quizzes/:tech
+GET    /api/quizzes?tech=React
 GET    /api/quizzes/:id
 GET    /api/quizzes/creator/me
+POST   /api/quizzes/submit
 DELETE /api/quizzes/:id
 
 Result:
-POST /api/results/submit
 GET  /api/results/me
 GET  /api/results/quiz/:quizId
 
@@ -206,12 +206,22 @@ JWT_SECRET=your_secret_key
 Backend:
 cd server
 npm install
+npm run seed
 npm run dev
 
-Frontend:
-cd client
+Learner Frontend:
+cd Quiz_UI
 npm install
 npm run dev
+
+Owner Dashboard:
+cd Comp_Owner
+npm install
+npm run dev
+
+Seeded demo accounts:
+- Creator: creator@codify.dev / Codify@123
+- Learner: learner@codify.dev / Codify@123
 
 ---
 
